@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8">
+  <title>SEne Project 2</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+<body>
+  <h1>Power consumption of 2019 forecast</h1>
+  <div class="buttons">  
+    <button class="neumorphic">
+      <span>Raw data cleaning</span>
+    </button>
+    <button class="neumorphic">
+      <span>Feature selection</span>
+    </button>
+    <button class="neumorphic ">
+      <span>Training methods</span>
+    </button>
+    <button class="neumorphic">
+      <span>Forecasting</span>
+    </button>
+  </div>
+
+  <!-- BUTTON RAW DATA CLEANING -->
+  <div class="content" id="raw-data-content">
+    <h2>Raw data cleaning</h2>
+    <p>The IST weather station produced a CSV file which the structure is showed below.
+      Only the first 100 rows are shown.
+      The data are registered from 01/01/2017 to 31/12/2019.
+    </br>
+      This file has been cleaned and merged with the power consumption of 2017 and 2018.
+      Data have been transformed in hourly data and the time index has been set.
+      The final dataframe is used for the feature selection</p> 
+    <div class="toggle">
+      <input type="checkbox" id="checkbox-toggle" class="toggle-checkbox">
+      <label class="toggle-label" for="checkbox-toggle">
+        <span>Raw data</span>
+        <span>Cleaned data</span>
+      </label>
+      <input type="hidden" class="toggle-checkbox-result">
+    </div>
+    <div id="raw-data" class="table-container">
+      <div class="table-content" style="overflow-x: auto;">
+        {{ tables[0].html | safe }}
+      </div>
+    </div>
+    <div id="cleaned-data" class="table-container">
+      <div class="table-content" style="overflow-x: auto;">
+        {{ tables[1].html | safe }}
+      </div>
+    </div>
+    <div id="data-info"></div>
+  </div>
+
+  <!-- BUTTON FEATURE SELECTION -->
+  <div class="content" id="feature-selection-content" style="display: none;">
+    <h2>Feature engineering and selection</h2>
+    <p>Feature selection is the process of selecting a subset of relevant features.
+      It is used mainly to simplify models, to make them easier to interpret and to have shorter training times.
+      It comes along with feature engineering, that is the creation of new variables from known informations.
+      </br>
+      Two feature have been added: previous power consumption and hour as sinusoidal value.
+      Here are shown the feature selection method used and at the end, the final dataframe used.
+    </p>
+    <div class="wrapper">
+    <section class="columns">
+      <div class="column">
+        <h2B>Filter method - KBest</h2B></br>
+        <p2>It uses statistical tests to score and rank the features based on their relatioship with the output variable</p2>
+        <img src="static/Result_KBest.png" class="center">
+      </div>
+      <div class="column">
+        <h2B>Ensamble method - Random Forest Regressor</h2B></br>
+        <p2>Each tree of the random forest can calculate the importance of a feature according to its ability to increase
+          the pureness of the leaves (importancy is normalize to 1)</p2>
+        <img src="static/Result_RFR.png" class="center">
+      </div>
+      <div class="column">
+        <h2B>Decision Tree regression with AdaBoost</h2B></br>
+        <p2>A decision tree is boosted using the AdaBoost. R2 algorithm on a 1D sinusoidal dataset with a small amount of Gaussian noise</p2>
+        <img src="static/Result_DTAB.png" class="center">
+      </div>
+    </section>	
+      <footer>
+        <h3>Final DataFrame</h3>
+        <p>Considering the results, the feature selected are: previous power consumption, hour, temperature and solar radiation.
+          <br>The first rows of the new table are shown below:
+        </p>
+        <div id="model-data" class="table-container">
+          <div class="table-content" style="overflow-x: auto;">
+            {{ tables[2].html | safe }}
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- BUTTON TRAINING METHODS -->
+  <div class="content" id="training-methods-content" style="display: none;">
+    <div class="lasts-content-container">
+      <h4>Training methods</h4>
+      <p3>The final dataframe has been used to train different methods. Below are shown the results of predicted values compared to actual. 
+        The errors have been calculated to evaluate their goodness with our data, and to check if they respect the ASHRAE and IPMVP standards.
+      </p3>
+      <br><br>
+      <h2B>Autoregressive model</h2B><br>
+      <p2>The output variable depends linearly on its own previous values and on a stochastic term.
+        Thus the model is in the form of a stochastic difference equation (or reoccurrence equation).
+      </p2><br>
+      <button onclick="show('AR_results')">Show/hide results</button>
+      <div class="model-training-results" id="AR_results" style="display:none;">
+        <div class="image-container">
+          <img src="static/AR_1.png" class="center"><img src="static/AR_2.png" class="center">
+        </div>
+      </div><br>
+      <h2B>Linear Regression</h2B><br>
+      <p2>It searches a linear function that maps some features or variables to others sufficiently well.
+          It calculates the estimators of the regression coefficients or simply the predicted weights.
+          The estimators define the estimated regression function.
+      </p2><br>
+      <button onclick="show('LR_results')">Show/hide results</button>
+      <div class="model-training-results" id="LR_results" style="display:none;">
+        <div class="image-container">
+          <img src="static/LR_1.png" class="center"><img src="static/LR_2.png" class="center">
+        </div>
+      </div><br>
+      <h2B>Support Vector Regression</h2B><br>
+      <p2>Its aim is to find a function that predicts a continuous target variable while maximising the margin
+        between the predicted values and the actual data points. SVR identifies a "margin" around the
+        predicted regression line.
+      </p2><br>
+      <button onclick="show('SVR_results')">Show/hide results</button>
+      <div class="model-training-results" id="SVR_results" style="display:none;">
+        <div class="image-container">
+          <img src="static/SVR_1.png" class="center"><img src="static/SVR_2.png" class="center">
+        </div>
+      </div><br>
+      <h4>Errors</h4>
+      <div class="image-container">
+        <img src="static/errors.png" alt="Resized image" width="550"><br>
+        <p2>MAE: Mean Absolute Error<br>
+          MBE: Mean Bias Error<br>
+          MSE: Mean Squared Error<br>
+          RMSE: Root Mean Squared Error<br>
+          cvRMSE: Coefficient of Variation of the RMSE (limit: 20%)<br>
+          NMBE: Normalized Mean Bias Error (limit: ±5%)
+        </p2>
+      </div>
+    </div>
+  </div>
+
+  <!-- FORECASTING -->
+  <div class="content" id="forecasting-content" style="display: none;">
+    <div class="lasts-content-container">
+      <h4>Forecasting 2019 power consumption</h4>
+      <p3>The three methods were trained with 2017 and 2018 data, 
+        and then applied for data between 01/01/2019 to 31/03/2019.
+        Choose the method to see its results.
+      </p3><br>
+      <div class="dropdown">
+        <button class="dropbtn">Methods</button>
+        <div class="dropdown-content">
+          <a href="#" onclick="showContent('AR')">Autoregression</a>
+          <a href="#" onclick="showContent('LR')">Linear Regression</a>
+          <a href="#" onclick="showContent('SVR')">Support Vector Regression</a>
+        </div>
+        <div id="AR" class="content-section" style="display: none;">
+          <br><h2B>Autoregression results</h2B><br><br>
+          <img src="static/pred_AR.png">
+          <br><br><h2B>Consistency</h2B><br>
+          <div class="image-container">
+            <img src="static/pred_AR_1.png" class="center">
+            <img src="static/pred_AR_2.png" class="center">
+          </div>
+        </div>
+        <div id="LR" class="content-section" style="display: none;">
+          <br><h2B>Linear Regression results</h2B><br><br>
+          <img src="static/pred_LR.png">
+          <br><br><h2B>Consistency</h2B><br>
+          <div class="image-container">
+            <img src="static/pred_LR_1.png" class="center">
+            <img src="static/pred_LR_2.png" class="center">
+          </div>
+        </div>
+        <div id="SVR" class="content-section" style="display: none;">
+          <br><h2B>Support Vector Regression results</h2B><br><br>
+          <img src="static/pred_SVR.png">
+          <br><br><h2B>Consistency</h2B><br>
+          <div class="image-container">
+            <img src="static/pred_SVR_1.png" class="center">
+            <img src="static/pred_SVR_2.png" class="center">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <script src="static/script.js"></script>
+</body>
+</html>
