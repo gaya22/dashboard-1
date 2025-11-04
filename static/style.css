@@ -1,0 +1,284 @@
+@import url('https://pro.fontawesome.com/releases/v6.0.0-beta1/css/all.css');
+
+button.neumorphic {
+  container-type: inline-size;
+  aspect-ratio: 2/1;
+  border: 0.5rem solid transparent;
+  border-radius: 1rem;
+  color: hsl(0 0% 10%);
+  background: none;
+  display: grid;
+  place-content: center;
+  gap: 1rem;
+  
+  --shadow: 
+    -.5rem -.5rem 1rem hsl(0 0% 100% / .75),
+    .5rem .5rem 1rem hsl(0 0% 50% / .5);
+  box-shadow: var(--shadow);
+  outline: none;  
+  transition: all 0.1s;
+  
+  &:hover, &:focus-visible {
+    color: hsl(10 80% 50%);
+    scale: 1.1
+  }
+  &:active, &.active{
+    box-shadow:
+      var(--shadow),
+      inset .5rem .5rem 1rem hsl(0 0% 50% / .5),
+      inset -.5rem -.5rem 1rem hsl(0 0% 100% / .75);
+    color: hsl(10 80% 50%);
+    > i { font-size: 28cqi};
+    > span { font-size: 13cqi};
+  }
+
+  >i {
+    font-size: 31cqi;
+  }
+  > span {
+    font-family: system-ui, sans-serif;
+    font-size: 12cqi;
+  }
+}
+
+body {
+  background-color: #e5e9f4;
+  padding: 2rem;
+}
+h1 {
+  text-align: center;
+  color: hsl(0 0% 10%);
+  font-family: system-ui, sans-serif;
+  font-size: 3rem;
+  margin-top: 10px;
+}
+h2 {
+  text-align: center;
+  color: hsl(0 0% 10%);
+  font-family: system-ui, sans-serif;
+  font-size: 1.5rem;
+  margin-top: 40px;
+}
+h2B {
+  text-align: center;
+  color: hsl(0 0% 10%);
+  font-family: system-ui, sans-serif;
+  font-size: 1.2rem;
+  margin-top: 5px;
+}
+h3 {
+  text-align: center;
+  color: hsl(0 0% 10%);
+  font-family: system-ui, sans-serif;
+  font-size: 1.2rem;
+  margin-top: 20px;
+}
+h4 {
+  text-align: left;
+  color: hsl(0 0% 10%);
+  font-family: system-ui, sans-serif;
+  font-size: 1.2rem;
+  margin-top: 30px;
+  margin-bottom: 5px;
+}
+p {
+  font-family: system-ui, sans-serif;
+  text-align: center;
+}
+p2 {
+  font-family: system-ui, sans-serif;
+  text-align: left;
+  font-size: 0.8rem;
+}
+p3 {
+  font-family: system-ui, sans-serif;
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.buttons {
+  display: grid;
+  width: min(75rem, 100%);
+  margin-inline: auto;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 2rem;
+}
+
+/* TOGGLE RAW-CLEANED DATA */
+.toggle {
+  margin: 60px auto;
+  position: relative;
+  width: 100%;
+  max-width: 350px;
+  border-radius: 50px;
+}
+.toggle-checkbox {
+  display: none;
+}
+.toggle-label {
+  display: block; 
+  overflow: hidden; 
+  cursor: pointer;
+	height: 75px;
+	padding: 0; 
+	line-height: 75px;
+	border-radius: 50px;
+	background-color: #fff;
+	transition: all 0.3s ease-in;
+  text-align: center;
+}
+.toggle-label span {
+  width: 50%;
+	float: left;
+	color: black;
+	line-height: 75px;
+	position: relative;
+  color: #000;
+}
+.toggle-label:before {
+  font-family: system-ui, sans-serif;
+	content: "Raw data";
+	color: #fff;
+	display: block; 
+	width: 50%; 
+	margin: 0px;
+	background: #0073B4;
+	position: absolute; 
+	top: 0; 
+	bottom: 0;
+	left: 0;
+	border-radius: 50px;
+	transition: all 0.3s ease-in 0s; 
+	z-index: 3000;
+}
+.toggle-checkbox:checked + .toggle-label:before {
+  font-family: system-ui, sans-serif;
+  left: 50%;
+	transition: all 0.3s ease-in 0s;
+	content: "Cleaned data";
+}
+
+/* RAW DATA CLEANING TABLES */
+.table-container {
+  text-align: center; /* Center the content horizontally */
+}
+.table-content {
+  display: inline-block; /* Allow margin:auto to work */
+  margin: auto; /* Center the content vertically */
+}
+.table-content table th, .table-content table td {
+  border: 1px solid black; /* Add borders */
+  padding: 8px; /* Add padding */
+}
+
+
+/* FEATURE SELECTION COLUMNS */
+.wrapper {
+	padding: 5px;
+	margin: 20px auto;
+}
+.columns {
+	display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /* Center columns horizontally */
+  margin: 5px 0;
+}
+.column {
+  flex-basis: calc(33.33% - 10px);
+	border: 1px solid gray;
+	margin: 2px;
+	padding: 10px;
+	&:first-child { margin-left: 0; }
+	&:last-child { margin-right: 0; }
+}
+/* Media query to adjust column width on smaller screens */
+@media screen and (max-width: 768px) {
+  .column {
+    flex-basis: calc(50% - 10px); /* Adjust this value as needed */
+  }
+}
+
+/* Media query to adjust column width on even smaller screens */
+@media screen and (max-width: 480px) {
+  .column {
+    flex-basis: calc(100% - 10px); /* Adjust this value as needed */
+  }
+}
+
+footer {
+	padding: 0 15px;
+}
+
+/* Paragraph */
+p {
+  /* Apply margins only on wide screens */
+  margin-left: 200px;
+  margin-right: 200px;
+}
+
+@media screen and (max-width: 1400px) {
+  /* Reset margins for smaller screens */
+  p {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.center {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.lasts-content-container {
+  max-width: 1200px; /* Set your desired maximum width */
+  margin: 0 auto; /* Center the container horizontally */
+  padding: 0 20px; /* Add padding to the sides */
+}
+
+/* TRAINING METHODS */
+.image-container {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.image-container img {
+  margin-right: 20px;
+}
+
+/* FORECASTING */
+.dropbtn {
+  background-color: #0073B4;
+  color: white;
+  padding: 16px;
+  font-size: 16px;
+  border: none;
+  margin-top: 25px;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  background-color: #f1f1f1;
+  min-width: 160px;
+  box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+  z-index: 1;
+}
+
+.dropdown-content a {
+  color: black;
+  padding: 12px 16px;
+  text-decoration: none;
+  display: block;
+}
+
+.dropdown-content a:hover {background-color: #ddd;}
+
+.dropdown:hover .dropdown-content {display: block;}
+
+.dropdown:hover .dropbtn {background-color: #0073B4;}
